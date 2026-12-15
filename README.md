@@ -467,6 +467,4 @@ support · streaming `iterparse` for very large logs · parsing scheduled-task
 > followed by a normal logon eight hours later was flagged high, added password-spray
 > detection, and stopped mapping every ordinary logon to MITRE T1078."
 
-## License
 
-MIT — see [LICENSE](LICENSE).
