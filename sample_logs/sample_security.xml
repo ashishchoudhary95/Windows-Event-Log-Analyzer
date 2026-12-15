@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Events>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Security-Auditing" Guid="{54849625-5478-4994-a5ba-3e3b0328c30d}"/>
+      <EventID>4625</EventID>
+      <TimeCreated SystemTime="2024-03-10T22:05:01.100Z"/>
+      <Computer>WIN-SRV02</Computer>
+      <Channel>Security</Channel>
+    </System>
+    <EventData>
+      <Data Name="TargetUserName">operator</Data>
+      <Data Name="IpAddress">198.51.100.7</Data>
+      <Data Name="LogonType">10</Data>
+    </EventData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Security-Auditing"/>
+      <EventID>4625</EventID>
+      <TimeCreated SystemTime="2024-03-10T22:05:20.100Z"/>
+      <Computer>WIN-SRV02</Computer>
+      <Channel>Security</Channel>
+    </System>
+    <EventData>
+      <Data Name="TargetUserName">operator</Data>
+      <Data Name="IpAddress">198.51.100.7</Data>
+      <Data Name="LogonType">10</Data>
+    </EventData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Security-Auditing"/>
+      <EventID>4625</EventID>
+      <TimeCreated SystemTime="2024-03-10T22:05:41.100Z"/>
+      <Computer>WIN-SRV02</Computer>
+      <Channel>Security</Channel>
+    </System>
+    <EventData>
+      <Data Name="TargetUserName">operator</Data>
+      <Data Name="IpAddress">198.51.100.7</Data>
+      <Data Name="LogonType">10</Data>
+    </EventData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Eventlog"/>
+      <EventID>1102</EventID>
+      <TimeCreated SystemTime="2024-03-10T22:12:00.000Z"/>
+      <Computer>WIN-SRV02</Computer>
+      <Channel>Security</Channel>
+    </System>
+    <EventData>
+      <Data Name="SubjectUserName">operator</Data>
+    </EventData>
+  </Event>
+</Events>

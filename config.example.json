@@ -1,0 +1,44 @@
+{
+  "_comment": "Copy, edit, and pass with --config. Only the keys you include are overridden. Keys starting with _ are comments. The file is validated on load and its SHA-256 is recorded in every report.",
+
+  "_brute_force": "Repeated failures from ONE source within the window.",
+  "brute_force_window_minutes": 10,
+  "brute_force_medium": 5,
+  "brute_force_high": 10,
+
+  "_spray": "One source failing against many DISTINCT accounts.",
+  "spray_window_minutes": 30,
+  "spray_distinct_accounts": 10,
+
+  "_failed_then_success": "Only REMOTE auth can raise this to high. Console typos (type 2/11) are excluded.",
+  "failed_then_success_min_failures": 3,
+  "failed_then_success_window_minutes": 30,
+  "remote_logon_types": ["3", "8", "10"],
+  "failed_then_success_require_same_ip": true,
+
+  "_kerberos": "Kerberos and lockout thresholds. 4771 failures are a separate event stream from 4625, so they get their own window and thresholds.",
+  "kerberos_failure_window_minutes": 10,
+  "kerberos_failure_medium": 5,
+  "kerberos_failure_high": 10,
+  "kerberos_spray_distinct_accounts": 10,
+  "kerberoast_window_minutes": 10,
+  "kerberoast_distinct_spns": 8,
+  "lockout_multi_account_threshold": 3,
+  "lockout_window_minutes": 30,
+
+  "_obfuscation": "How many independent hiding techniques must be present before a command is flagged purely for being obfuscated. Raise it in environments where deployment tools legitimately emit encoded commands.",
+  "obfuscation_min_signals": 2,
+
+  "_chains": "Windows for account->group and logon->service correlations.",
+  "chain_window_minutes": 30,
+  "ps_clear_window_minutes": 60,
+
+  "_noise": "Machine accounts (HOST$) and built-in identities are downgraded, not discarded. Set to false to treat them as normal users.",
+  "downgrade_machine_accounts": true,
+  "downgrade_noise_accounts": true,
+
+  "_allowlists": "Environment-specific known-good. Values are NEVER written to reports, only their counts.",
+  "allowlist_accounts": ["svc_backup", "scanner_svc"],
+  "allowlist_source_ips": ["10.0.0.50"],
+  "allowlist_hosts": []
+}

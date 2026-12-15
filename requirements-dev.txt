@@ -1,0 +1,8 @@
+# Development / CI dependencies. Pinned so CI is reproducible.
+-r requirements.txt
+pytest==8.3.3
+pytest-cov==5.0.0
+ruff==0.6.9
+mypy==1.11.2
+# Dependency vulnerability scanning (development only -- never a runtime import).
+pip-audit==2.7.3

@@ -1,0 +1,9 @@
+# Runtime dependencies for EventLog-Analyzer.
+#
+# The core tool uses ONLY the Python standard library. That keeps the install
+# small, the supply chain auditable, and the tool runnable anywhere with
+# Python 3.9+.
+#
+# Optional: reading binary .evtx files directly.
+#   pip install python-evtx==0.8.1
+# Without it, export logs to XML/CSV/JSON first (the tool tells you how).

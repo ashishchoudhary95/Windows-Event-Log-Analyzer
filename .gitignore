@@ -1,0 +1,66 @@
+# =============================================================
+#  PRIVACY FIRST
+#  Generated reports can contain real usernames, hostnames, SIDs
+#  and IPs. Block report artefacts ANYWHERE in the tree, whatever
+#  output folder is used (-o reports_x, test_reports, final_test,
+#  my_scratch_dir...). Only the sanitized sample report is committed.
+# =============================================================
+
+# Report artefacts anywhere in the repo, regardless of output directory name
+**/report.json
+**/report.csv
+**/report.html
+
+# Common output directory names
+reports_*/
+test_reports/
+final_test/
+out/
+output*/
+scratch/
+
+# The reports/ dir: ignore everything except the committed sample
+/reports/*
+!/reports/sample_report.html
+!/reports/sample_report_redacted.html
+
+# Real / private logs -- NEVER commit these
+real_logs/
+private_logs/
+real_*.xml
+security*.xml
+!sample_logs/*.xml
+*.evtx
+!sample_logs/*.evtx
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# --- Virtual environments ---
+.venv/
+venv/
+env/
+ENV/
+
+# --- Testing / coverage ---
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+
+# --- Editor / OS ---
+.env
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# --- Secrets ---
+*.key
+*.pem

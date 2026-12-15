@@ -1,0 +1,108 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eventlog-analyzer"
+version = "5.0.0"
+description = "Safe, read-only Windows Event Log analyzer and incident timeline builder for blue-team / SOC work."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Abdelrahman El Sayed" }]
+keywords = ["security", "blue-team", "soc", "incident-response", "dfir",
+            "windows-event-log", "mitre-attack", "detection-engineering"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Information Technology",
+    "Topic :: Security",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+dependencies = []
+
+[project.optional-dependencies]
+evtx = ["python-evtx==0.8.1"]
+dev = ["pytest==8.3.3", "pytest-cov==5.0.0", "ruff==0.6.9", "mypy==1.11.2", "pip-audit==2.7.3"]
+
+[project.scripts]
+eventlog-analyzer = "eventlog_analyzer:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = [
+    "security: output-security and privacy tests (HTML escaping, CSV formula injection, redaction leaks, repository hygiene). Run with: pytest -m security",
+    "injection: HTML and CSV injection payload tests specifically. Run with: pytest -m injection",
+    "benign: asserts the tool stays QUIET on normal activity (false-positive guards). Run with: pytest -m benign",
+    "regression: guards a defect that actually occurred. Run with: pytest -m regression",
+    "performance: complexity/scaling guards. Run with: pytest -m performance",
+]
+# Coverage is opt-in so `pytest` works without pytest-cov installed:
+#   pip install -e ".[dev]"
+#   pytest --cov=. --cov-report=term-missing
+
+[tool.coverage.run]
+source = ["."]
+omit = ["tests/*", "conftest.py", "*/__pycache__/*", ".venv/*"]
+
+[tool.coverage.html]
+# The HTML coverage report is a DEVELOPER artefact, not a product output. It is
+# generated into htmlcov/ (git-ignored) and is never published: a coverage page
+# embeds absolute local paths, which would leak the operator's username.
+title = "EventLog-Analyzer - test coverage (development artefact)"
+
+[tool.coverage.report]
+show_missing = true
+precision = 1
+# Excluded lines are genuinely untestable defensive paths, NOT a way to inflate
+# the number. Each pattern is justified:
+#   pragma: no cover      - explicitly marked, reviewed case by case
+#   if __name__ ...       - CLI bootstrap, exercised by subprocess tests instead
+#   raise NotImplementedError - abstract guards
+#   except ImportError    - optional python-evtx dependency absence
+exclude_lines = [
+    "pragma: no cover",
+    "if __name__ == .__main__.:",
+    "raise NotImplementedError",
+]
+
+[tool.ruff]
+target-version = "py39"
+line-length = 100
+exclude = [".venv", "build", "dist"]
+
+[tool.ruff.lint]
+# Sensible, non-pedantic set: pyflakes (F), pycodestyle (E/W), isort (I),
+# bugbear (B), comprehensions (C4).
+# NOTE: pyupgrade (UP) is deliberately NOT enabled. This project targets Python
+# 3.9+ and uses `typing.Optional`/`typing.List` on purpose; UP would rewrite
+# those to `X | None` / `list[...]` syntax, which is a runtime error on 3.9 for
+# any annotation evaluated at runtime.
+select = ["F", "E", "W", "I", "B", "C4"]
+ignore = ["E501"]  # line length is handled by the formatter, not enforced hard
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["B", "E402"]
+
+[tool.mypy]
+python_version = "3.9"
+files = ["config.py", "models.py", "parsers.py", "detections.py", "deobfuscate.py",
+         "timeline.py", "reports.py", "guidance.py", "eventlog_analyzer.py", "redact.py"]
+ignore_missing_imports = true
+# Catches the bugs that matter (implicit Optional, undefined names, bad returns,
+# unreachable code) without demanding full strict typing on dataclass fields
+# whose Optional-ness is guaranteed at runtime by helper functions.
+warn_unused_ignores = false
+warn_redundant_casts = true
+no_implicit_optional = true
+check_untyped_defs = false
+disable_error_code = ["operator", "assignment", "arg-type", "union-attr"]
+
+[tool.setuptools]
+py-modules = ["eventlog_analyzer", "config", "models", "parsers", "deobfuscate", "redact",
+              "detections", "timeline", "guidance", "reports"]

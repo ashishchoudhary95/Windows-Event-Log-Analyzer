@@ -1,0 +1,4 @@
+timestamp,event_id,computer,provider,channel,TargetUserName,IpAddress,LogonType,ServiceName,ImagePath,CommandLine,ScriptBlockText
+2024-04-01T14:00:10Z,4624,WIN-FIN01,Microsoft-Windows-Security-Auditing,Security,acct01,10.20.0.5,10,,,,
+2024-04-01T14:02:35Z,7045,WIN-FIN01,Service Control Manager,System,,,,RemoteHelper,C:\Users\Public\rh.exe,,
+2024-04-01T14:05:12Z,4104,WIN-FIN01,Microsoft-Windows-PowerShell,Microsoft-Windows-PowerShell/Operational,,,,,,,"powershell -w hidden -enc dABlAHMAdAA="
